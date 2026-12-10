@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>暴扣卡 · NBA 球星卡交互体验原型</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="studio-backdrop">
+    <div class="studio-glow studio-glow-a"></div>
+    <div class="studio-glow studio-glow-b"></div>
+
+    <div class="studio-layout">
+      <!-- Desktop Presentation Sidebar (auto-hidden on mobile) -->
+      <aside class="studio-panel" id="studioPanel">
+        <div class="studio-brand">
+          <span class="brand-slashes">///</span>
+          <span class="studio-brand-text">暴扣卡 · INTERACTIVE PROTOTYPE</span>
+        </div>
+        <h1 class="studio-title">NBA 球星卡<br />手撕开箱体验原型</h1>
+        <p class="studio-desc">
+          基于 V6 定稿双屏 1:1 像素与素材还原，完整串联「效率浏览 → 选包换箱 → 物理滑撕封口 → 3D 折射出卡 → 收藏入册」交互闭环。
+        </p>
+
+        <div class="studio-quick-nav">
+          <div class="studio-label">快速切换页面</div>
+          <div class="studio-btn-row">
+            <button class="studio-chip active" id="quickHomeBtn" data-screen="home">01 首页</button>
+            <button class="studio-chip" id="quickDetailBtn" data-screen="detail">02 卡包详情页</button>
+            <button class="studio-chip" id="quickCollectionBtn" data-action="collection">我的卡册</button>
+          </div>
+        </div>
+
+        <div class="studio-checklist">
+          <div class="studio-label">推荐体验动线</div>
+          <ul>
+            <li><span class="chk-num">01</span><span>点击首页 <strong>Hero / 推荐卡包 / 街机拆卡机</strong> 进入暗台展厅</span></li>
+            <li><span class="chk-num">02</span><span>在详情页底部切换 <strong>1 / 3 / 5 / 端盒10包</strong> 拆包档位</span></li>
+            <li><span class="chk-num">03</span><span>按住卡包顶部银箔 <strong>向右滑动撕开卡包</strong> 触发开箱动画</span></li>
+            <li><span class="chk-num">04</span><span>点击任意 <strong>球星卡</strong> 体验 3D 立体倾斜折射光效</span></li>
+            <li><span class="chk-num">05</span><span>体验 <strong>口令兑换（NBA2025）</strong>、<strong>福利房</strong> 与 <strong>换箱 24/99</strong></span></li>
+          </ul>
+        </div>
+
+        <div class="studio-controls">
+          <button class="studio-tool-btn" id="soundToggleBtn" aria-pressed="true">
+            <span class="tool-dot on"></span>
+            <span id="soundToggleText">拆包音效：开启</span>
+          </button>
+          <button class="studio-tool-btn" id="refillCoinsBtn">
+            <span>⚡ 补充 5,000 能量币</span>
+          </button>
+          <button class="studio-tool-btn" id="resetDemoBtn">
+            <span>↺ 重置演示状态</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- 375 x 814 Mobile Prototype Device Shell -->
+      <main class="phone-stage">
+        <div class="phone-bezel">
+          <div class="phone-screen" id="phoneScreen">
+
+            <!-- ================= SCREEN 01: HOME ================= -->
+            <section class="screen screen-home active" id="screenHome" aria-label="暴扣卡首页">
+              <!-- iOS Status Bar (Light) -->
+              <header class="status-bar status-light">
+                <span class="status-time">9:41</span>
+                <div class="status-icons">
+                  <svg width="16" height="11" viewBox="0 0 16 11" fill="none"><rect x="0" y="7" width="3" height="4" rx="1" fill="black" fill-opacity="0.9"/><rect x="4" y="5" width="3" height="6" rx="1" fill="black" fill-opacity="0.9"/><rect x="8" y="2.5" width="3" height="8.5" rx="1" fill="black" fill-opacity="0.9"/><rect x="12" y="0" width="3" height="11" rx="1" fill="black" fill-opacity="0.9"/></svg>
+                  <span class="status-5g">5G</span>
+                  <span class="status-battery"><span class="battery-fill"></span></span>
+                </div>
+              </header>
+
+              <!-- Home Scroll Viewport -->
+              <div class="home-scroll" id="homeScroll">
+                <!-- Top Brand & Utility Bar -->
+                <div class="home-topbar">
+                  <div class="brand-lockup" id="brandHomeReset">
+                    <div class="brand-slashes-svg">
+                      <svg width="21" height="18" viewBox="0 0 21 18" fill="none">
+                        <path d="M4.2 0H8.6L4.4 18H0L4.2 0Z" fill="#EA4318"/>
+                        <path d="M10.2 0H14.6L10.4 18H6L10.2 0Z" fill="#EA4318"/>
+                        <path d="M16.2 0H20.2L16 18H12L16.2 0Z" fill="#000000" fill-opacity="0.9"/>
+                      </svg>
+                    </div>
+                    <div class="brand-brush-wrap">
+                      <img src="assets/logo-baokouka-1.webp" alt="" class="brand-ink-swoosh" />
+                      <img src="assets/logo-baokouka-2.webp" alt="暴扣卡" class="brand-brush-word" />
+                    </div>
+                  </div>
+
+                  <div class="home-top-actions">
+                    <button class="coin-pill" id="homeCoinBtn" title="点击补充能量币">
+                      <span class="coin-bolt">
+                        <svg width="10" height="12" viewBox="0 0 10 12" fill="none"><path d="M6.1 0.5L1.2 6.8H5.1L4.1 11.5L9.1 5.1H5.2L6.1 0.5Z" fill="#EA4318"/></svg>
+                      </span>
+                      <span class="coin-val" id="homeCoinVal">2,480</span>
+                      <span class="coin-plus">+</span>
+                    </button>
+                    <button class="circle-icon-btn" id="openSearchBtn" aria-label="搜索">
+                      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <path d="M8 13C10.7614 13 13 10.7614 13 8C13 5.23858 10.7614 3 8 3C5.23858 3 3 5.23858 3 8C3 10.7614 5.23858 13 8 13Z" fill="white" stroke-width="1.8" stroke="black" stroke-opacity="0.9"/>
+                        <path d="M12 12L15.4 15.4" stroke-width="2" stroke-linecap="round" stroke="black" stroke-opacity="0.9"/>
+                      </svg>
+                    </button>
+                    <button class="circle-icon-btn" id="openNotifBtn" aria-label="消息通知">
+                      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <path d="M9.0001 2.59961C6.6001 2.59961 5.0001 4.29961 5.0001 6.79961V10.3996L3.6001 12.1996H14.4001L13.0001 10.3996V6.79961C13.0001 4.29961 11.4001 2.59961 9.0001 2.59961Z" fill="black" fill-opacity="0.9"/>
+                        <path d="M7.5 13.7002C7.9 14.5002 8.4 14.9002 9 14.9002C9.6 14.9002 10.1 14.5002 10.5 13.7002" stroke-width="1.6" stroke-linecap="round" stroke="black" stroke-opacity="0.9"/>
+                        <circle id="bellDot" cx="13.6" cy="4.4" r="2.6" fill="#EA4318" stroke="white" stroke-width="1.2"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Hero Arena Banner -->
+                <div class="hero-card" id="heroCard" role="button" tabindex="0">
+                  <img src="assets/hero-court.webp" alt="NBA 室内球馆" class="hero-court-bg" id="heroCourtBg" />
+                  <div class="hero-dark-scrim"></div>
+                  <div class="hero-diagonal-slash"></div>
+
+                  <div class="hero-content">
+                    <div class="hero-badges">
+                      <span class="hero-tag-orange" id="heroTag">24-25 首发</span>
+                      <span class="hero-tag-sub" id="heroTagSub">HOBBY BOX</span>
+                    </div>
+                    <h2 class="hero-title" id="heroTitle">THE CHOSEN ONE</h2>
+                    <div class="hero-sub" id="heroSub">帕尼尼国宝 · 签字保底箱</div>
+                    <div class="hero-meta" id="heroMeta">含 1/1 詹姆斯金签 · 余 18/60 包</div>
+                    <button class="hero-cta-btn" id="heroCtaBtn">
+                      <span>立即查看</span>
+                      <svg class="ui-chevron" width="5" height="8" viewBox="0 0 5 8" fill="none"><path d="M1 1.5L3.5 4L1 6.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                  </div>
+
+                  <div class="hero-visual">
+                    <img src="assets/card-lebron.webp" alt="" class="hero-card-peek" id="heroCardPeek" />
+                    <img src="assets/pack-obsidian.webp" alt="The Chosen One 卡包" class="hero-pack-img" id="heroPackImg" />
+                  </div>
+
+                  <div class="hero-dots" id="heroDots">
+                    <button class="hero-dot active" data-slide="0" aria-label="轮播 1"></button>
+                    <button class="hero-dot" data-slide="1" aria-label="轮播 2"></button>
+                    <button class="hero-dot" data-slide="2" aria-label="轮播 3"></button>
+                  </div>
+                </div>
+
+                <!-- 1+2 Feature Matrix -->
+                <div class="feature-matrix">
+                  <!-- Left Arcade Card -->
+                  <button class="arcade-card" id="arcadeEntryBtn">
+                    <div class="arcade-slash-overlay"></div>
+                    <div class="arcade-left">
+                      <span class="arcade-pill"><span class="arcade-pill-dot"></span>热门玩法</span>
+                      <img src="assets/logo-arcade-2x.webp" alt="街机拆卡机" class="arcade-brush-logo" />
+                      <span class="arcade-sub">选包开撕 · 实时出卡</span>
+                      <span class="arcade-go-btn">
+                        <span>进入</span>
+                        <svg class="ui-chevron" width="4" height="7" viewBox="0 0 5 8" fill="none"><path d="M1 1.5L3.5 4L1 6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                    </div>
+                    <div class="arcade-card-preview">
+                      <img src="assets/card-curry-arcade.webp" alt="库里球星卡" />
+                    </div>
+                  </button>
+
+                  <!-- Right 2 Top-Left Notched Irregular Cards -->
+                  <div class="notch-stack">
+                    <!-- 口令兑换 -->
+                    <button class="notch-card" id="redeemEntryBtn">
+                      <svg class="notch-bg-svg" viewBox="0 0 174 60" preserveAspectRatio="none" aria-hidden="true">
+                        <defs>
+                          <filter id="notchShadow1" x="0" y="0" width="174" height="60" filterUnits="userSpaceOnUse">
+                            <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#401A0F" flood-opacity="0.08"/>
+                          </filter>
+                        </defs>
+                        <path filter="url(#notchShadow1)" d="M16 25H77C80.3333 25 83.3333 23.6667 86 21L102 6C104 4 107 3 111 3H156C165 3 169.5 7.5 169.5 16.5V41.5C169.5 50.5 165 55 156 55H17.5C8.5 55 4 50.5 4 41.5V37C4 29 8 25 16 25Z" fill="#FFFFFF"/>
+                      </svg>
+                      <span class="notch-title">口令兑换</span>
+                      <span class="notch-sub">输入暗码领卡包</span>
+                      <span class="notch-icon-box icon-dark">
+                        <svg width="20" height="20" viewBox="0 0 23 23" fill="none">
+                          <path d="M3.11462 6.94759L19.4063 4.55176L20.3646 10.0622C18.7834 10.4455 17.9688 11.4997 18.2084 12.8413C18.4479 14.1351 19.55 14.8538 20.9875 14.8538L20.0292 17.9684L3.9292 19.4059L2.97087 15.0934C4.40837 14.758 5.17503 13.6559 4.98337 12.3622C4.7917 11.1163 3.83337 10.3018 2.4917 10.3018L3.11462 6.94759ZM7.6667 9.82259L8.05003 11.7393L15.0938 10.7809L14.7584 8.86426L7.6667 9.82259ZM8.38545 13.5122L8.72087 15.333L13.1771 14.758L12.8417 12.9372L8.38545 13.5122Z" fill-rule="evenodd" clip-rule="evenodd" fill="#141518"/>
+                        </svg>
+                      </span>
+                    </button>
+
+                    <!-- 福利房 -->
+                    <button class="notch-card" id="welfareEntryBtn">
+                      <svg class="notch-bg-svg" viewBox="0 0 174 60" preserveAspectRatio="none" aria-hidden="true">
+                        <defs>
+                          <filter id="notchShadow2" x="0" y="0" width="174" height="60" filterUnits="userSpaceOnUse">
+                            <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#401A0F" flood-opacity="0.08"/>
+                          </filter>
+                        </defs>
+                        <path filter="url(#notchShadow2)" d="M16 25H77C80.3333 25 83.3333 23.6667 86 21L102 6C104 4 107 3 111 3H156C165 3 169.5 7.5 169.5 16.5V41.5C169.5 50.5 165 55 156 55H17.5C8.5 55 4 50.5 4 41.5V37C4 29 8 25 16 25Z" fill="#FFFFFF"/>
+                      </svg>
+                      <span class="notch-title">福利房</span>
+                      <span class="notch-sub">每日免费抽球星卡</span>
+                      <span class="notch-icon-box icon-orange">
+                        <svg width="20" height="20" viewBox="0 0 23 23" fill="none">
+                          <path d="M5.98966 6.94788C5.5105 4.55205 7.90633 3.11455 9.823 4.55205C10.6376 5.17497 11.1167 5.98955 11.5001 6.80413C11.9792 5.65413 12.8417 4.31247 14.6147 4.07288C16.6751 3.8333 17.8251 5.65413 17.0105 7.42705L19.6459 7.90622L18.2084 19.4062L5.03133 19.7416L3.35425 8.04996L5.98966 6.94788ZM9.00841 6.61247C8.24175 6.03747 7.47508 6.51663 7.76258 7.2833L9.96675 7.76247C9.77508 7.2833 9.48758 6.94788 9.00841 6.61247ZM14.2792 6.22913C13.6084 6.32497 13.2251 6.94788 13.0334 7.66663L15.2376 7.2833C15.5251 6.61247 14.9501 6.1333 14.2792 6.22913ZM10.5417 10.7812L8.24175 13.177L9.48758 14.4708L11.5959 12.2666L13.8001 14.4708L15.0938 13.177L12.698 10.7812L11.5959 9.67913L10.5417 10.7812Z" fill-rule="evenodd" clip-rule="evenodd" fill="#EA4318"/>
+                        </svg>
+                      </span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Live Pull Ticker -->
+                <div class="live-ticker" id="liveTicker" role="button" tabindex="0">
+                  <span class="live-badge"><span class="live-dot"></span>实况</span>
+                  <div class="live-track" id="liveTrack">
+                    <img src="assets/avatar-kobe24.webp" alt="" class="live-avatar" id="liveAvatar" />
+                    <span class="live-user" id="liveUser">欧皇_Kobe24</span>
+                    <span class="live-verb">拆出</span>
+                    <span class="live-hit" id="liveHit">1/1 詹姆斯金签</span>
+                  </div>
+                  <span class="live-time" id="liveTime">刚刚</span>
+                  <img src="assets/card-lebron.webp" alt="" class="live-thumb" id="liveThumb" />
+                </div>
+
+                <!-- Recommended Packs Section Header (Gestalt 20px top / 8px bottom) -->
+                <div class="section-header" id="packSectionHeader">
+                  <div class="section-title-group">
+                    <span class="section-bar"></span>
+                    <h3 class="section-title">推荐卡包</h3>
+                  </div>
+                  <div class="filter-pills" id="filterPills">
+                    <button class="filter-pill active" data-cat="all">全部</button>
+                    <button class="filter-pill" data-cat="nt">国宝</button>
+                    <button class="filter-pill" data-cat="prizm">Prizm</button>
+                    <button class="filter-pill" data-cat="auto">签字</button>
+                  </div>
+                </div>
+
+                <!-- 2-Column Pack Grid (12px gap, outer 16px / inner 12px concentric) -->
+                <div class="pack-grid" id="packGrid"></div>
+                <div class="home-bottom-spacer"></div>
+              </div>
+
+              <!-- Floating Obsidian Capsule Bottom Nav -->
+              <nav class="floating-nav" id="floatingNav" aria-label="主导航">
+                <button class="nav-item active" data-tab="home">
+                  <span class="nav-icon">
+                    <svg width="20" height="20" viewBox="0 0 21 21" fill="none">
+                      <path d="M10.2812 2.40625L18.8125 8.96875L17.2812 10.7188L16.4062 10.15L15.8375 17.7188L4.725 18.1562L4.15625 10.5L3.0625 11.1562L1.96875 9.40625L10.2812 2.40625ZM8.53125 12.0312L8.3125 16.4062L12.25 16.1875L12.0312 11.8125L8.53125 12.0312Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/>
+                      <path d="M15.5312 3.28125L17.5 3.85L16.975 6.34375L15.0938 5.3375L15.5312 3.28125Z" fill="currentColor"/>
+                    </svg>
+                  </span>
+                  <span class="nav-label">首页</span>
+                </button>
+                <button class="nav-item" data-tab="zone">
+                  <span class="nav-icon">
+                    <svg width="20" height="20" viewBox="0 0 21 21" fill="none">
+                      <path d="M2.84375 3.71875L9.625 2.84375L9.1875 9.84375L3.28125 10.2812L2.84375 3.71875Z" fill="currentColor"/>
+                      <path d="M11.375 3.28125L18.1562 4.375L17.2812 10.2812L10.9375 9.625L11.375 3.28125Z" fill="currentColor"/>
+                      <path d="M3.5 11.8125L9.84375 11.375L9.40625 18.1562L2.84375 17.2812L3.5 11.8125Z" fill="currentColor"/>
+                      <path d="M11.375 11.5938L18.1562 12.0312L17.5 18.375L10.9375 17.7188L11.375 11.5938ZM13.475 13.9125L13.3 15.8375L15.6625 16.0125L15.8375 14.0875L13.475 13.9125Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/>
+                    </svg>
+                  </span>
+                  <span class="nav-label">专区</span>
+                </button>
+                <button class="nav-item" data-tab="activity">
+                  <span class="nav-icon">
+                    <svg width="20" height="20" viewBox="0 0 21 21" fill="none">
+                      <path d="M12.0312 1.96875L4.15625 11.5938L9.40625 11.375L7.21875 19.0312L16.625 8.75L11.1562 9.1L12.0312 1.96875Z" fill="currentColor"/>
+                      <path d="M16.1875 2.625L17.15 4.59375L19.25 5.3375L17.15 6.125L16.1875 8.09375L15.225 6.125L13.125 5.3375L15.225 4.59375L16.1875 2.625Z" fill="currentColor"/>
+                    </svg>
+                  </span>
+                  <span class="nav-label">活动</span>
+                </button>
+                <button class="nav-item" data-tab="me">
+                  <span class="nav-icon">
+                    <svg width="20" height="20" viewBox="0 0 21 21" fill="none">
+                      <path d="M10.5875 2.84395C8.09379 2.9752 6.47504 4.9002 6.73754 7.21895C7.00004 9.5377 8.66254 10.8502 10.9375 10.6752C13.3 10.5002 14.6125 8.5752 14.35 6.34395C14.0875 4.0252 12.775 2.7127 10.5875 2.84395ZM9.10004 5.6877L9.97504 5.7752L9.75629 7.65645L8.88129 7.5252L9.10004 5.6877ZM11.4625 5.8627L12.3375 5.9502L12.1188 7.7877L11.2438 7.65645L11.4625 5.8627Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/>
+                      <path d="M3.71875 17.2813C4.15625 13.475 6.65 11.725 10.5 11.5938C14.35 11.4625 16.975 13.2125 17.4125 16.975L15.3125 18.1563L5.46875 17.9375L3.71875 17.2813Z" fill="currentColor"/>
+                    </svg>
+                    <span class="nav-badge" id="collectionCountBadge" hidden>0</span>
+                  </span>
+                  <span class="nav-label">我的</span>
+                </button>
+              </nav>
+            </section>
+
+            <!-- ================= SCREEN 02: PACK DETAIL ================= -->
+            <section class="screen screen-detail" id="screenDetail" aria-label="卡包详情页">
+              <!-- iOS Status Bar (Dark) -->
+              <header class="status-bar status-dark">
+                <span class="status-time">9:41</span>
+                <div class="status-icons">
+                  <svg width="16" height="11" viewBox="0 0 16 11" fill="none"><rect x="0" y="7" width="3" height="4" rx="1" fill="white" fill-opacity="0.95"/><rect x="4" y="5" width="3" height="6" rx="1" fill="white" fill-opacity="0.95"/><rect x="8" y="2.5" width="3" height="8.5" rx="1" fill="white" fill-opacity="0.95"/><rect x="12" y="0" width="3" height="11" rx="1" fill="white" fill-opacity="0.95"/></svg>
+                  <span class="status-5g">5G</span>
+                  <span class="status-battery dark"><span class="battery-fill"></span></span>
+                </div>
+              </header>
+
+              <!-- Detail Top Nav -->
+              <div class="detail-topbar">
+                <button class="dark-circle-btn" id="detailBackBtn" aria-label="返回首页">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path d="M11.2002 4L6.2002 9L11.2002 14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.95"/>
+                  </svg>
+                </button>
+                <div class="detail-title-wrap">
+                  <h2 class="detail-title" id="detailTitle">THE CHOSEN ONE</h2>
+                  <div class="detail-subtitle" id="detailSubtitle">帕尼尼国宝 · 24-25 至尊臻藏箱</div>
+                </div>
+                <button class="dark-circle-btn" id="detailShareBtn" aria-label="分享">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path d="M8.9998 3V11M12.1998 6.2L8.9998 3L5.7998 6.2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.95"/>
+                    <path d="M4 11V14H14V11" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.95"/>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Top Preview Pool Strip -->
+              <div class="pool-strip-section">
+                <div class="pool-strip-header">
+                  <div class="pool-strip-left">
+                    <span class="pool-bar"></span>
+                    <span class="pool-heading">可拆出球星卡</span>
+                    <span class="pool-rate-pill" id="detailHitRate">1/1 金签 0.12%</span>
+                  </div>
+                  <button class="pool-all-btn" id="openFullPoolBtn">
+                    <span>全部 24 张</span>
+                    <svg class="ui-chevron" width="4" height="7" viewBox="0 0 5 8" fill="none"><path d="M1 1.5L3.5 4L1 6.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+                <div class="pool-cards-row" id="poolCardsRow"></div>
+              </div>
+
+              <!-- Giant 3D Pack Showcase Stage -->
+              <div class="pack-stage" id="packStage">
+                <!-- Background Arena Spotlight & Watermark -->
+                <div class="stage-spotlight" id="stageSpotlight"></div>
+                <div class="stage-watermark" id="stageWatermark">CHOSEN ONE</div>
+                <div class="stage-floor-glow"></div>
+                <div class="stage-arc-360">
+                  <svg viewBox="0 0 280 34" fill="none" preserveAspectRatio="none">
+                    <ellipse cx="140" cy="14" rx="134" ry="12" stroke="white" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="3 3"/>
+                  </svg>
+                  <span>360°</span>
+                </div>
+
+                <!-- Left Box Telemetry -->
+                <div class="box-telemetry">
+                  <span class="tele-label">BOX NO.</span>
+                  <span class="tele-num" id="stageBoxNum">024</span>
+                  <span class="tele-total">/ 099</span>
+                  <span class="tele-gold">HOBBY</span>
+                  <span class="tele-cards" id="stageCardsPerPack">6 CARDS</span>
+                </div>
+
+                <!-- Right Utility Dock -->
+                <div class="utility-dock">
+                  <button class="dock-btn" id="openOddsBtn">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <circle cx="5" cy="5" r="1.7" fill="white" fill-opacity="0.88"/>
+                      <circle cx="11" cy="11" r="1.7" fill="white" fill-opacity="0.88"/>
+                      <path d="M11.5 4.5L4.5 11.5" stroke-width="1.6" stroke-linecap="round" stroke="white" stroke-opacity="0.88"/>
+                    </svg>
+                    <span>概率</span>
+                  </button>
+                  <button class="dock-btn" id="openRecordsBtn">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <path d="M4.6 2.5H11.4C12.2837 2.5 13 3.21634 13 4.1V11.9C13 12.7837 12.2837 13.5 11.4 13.5H4.6C3.71634 13.5 3 12.7837 3 11.9V4.1C3 3.21634 3.71634 2.5 4.6 2.5Z" stroke-width="1.5" stroke="white" stroke-opacity="0.88"/>
+                      <path d="M5.5 6H10.5M5.5 8.5H10.5M5.5 11H8.5" stroke-width="1.4" stroke-linecap="round" stroke="white" stroke-opacity="0.88"/>
+                    </svg>
+                    <span>记录</span>
+                  </button>
+                  <button class="dock-btn" id="toggleTurboBtn">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <path d="M8.8002 2L4.2002 8.8H8.0002L7.2002 14L11.8002 7.2H8.0002L8.8002 2Z" fill="white" fill-opacity="0.88"/>
+                    </svg>
+                    <span id="turboLabel">进阶</span>
+                  </button>
+                </div>
+
+                <!-- Interactive 3D Tearable Pack Assembly -->
+                <div class="pack-3d-wrapper" id="pack3dWrapper">
+                  <div class="pack-3d-inner" id="pack3dInner">
+                    <!-- Burst Light Crack Revealed Behind Seam -->
+                    <div class="pack-seam-glow" id="packSeamGlow"></div>
+                    <!-- Top Tear-Off Foil Strip Layer -->
+                    <div class="pack-top-strip" id="packTopStrip">
+                      <img src="assets/pack-obsidian.webp" alt="" class="pack-img-layer" id="packTopImg" draggable="false" />
+                    </div>
+                    <!-- Main Lower Pack Body Layer -->
+                    <div class="pack-body-layer" id="packBodyLayer">
+                      <img src="assets/pack-obsidian.webp" alt="3D 球星卡包" class="pack-img-layer" id="packBodyImg" draggable="false" />
+                      <div class="pack-foil-glare" id="packFoilGlare"></div>
+                    </div>
+
+                    <!-- Interactive Silver Foil Tear Zone -->
+                    <div class="tear-zone" id="tearZone">
+                      <div class="tear-dashed-line"></div>
+                      <div class="tear-progress-bar" id="tearProgressBar"></div>
+                      <div class="tear-pill" id="tearPill">
+                        <span class="tear-chevrons">
+                          <svg width="8" height="8" viewBox="0 0 9 8" fill="none">
+                            <path d="M1 1.5L3.5 4L1 6.5" stroke="#E8B14C" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M4.8 1.5L7.3 4L4.8 6.5" stroke="#E8B14C" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </span>
+                        <span id="tearPillText">向右滑动撕开卡包</span>
+                      </div>
+                      <div class="tear-thumb" id="tearThumb" aria-label="向右滑动撕开卡包">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                          <path d="M4 2.5L7.5 6L4 9.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Dark HUD Box Status Bar + Switch Box -->
+                <div class="box-hud-row">
+                  <div class="box-progress-pill">
+                    <div class="hud-segments" id="detailBoxSegments"></div>
+                    <span class="hud-status-text" id="detailBoxStatus">余 18/60 包 · 含 2 张签字</span>
+                  </div>
+                  <button class="box-switch-btn" id="openBoxSwitchBtn">
+                    <span id="switchBoxLabel">换箱 24/99</span>
+                    <svg class="ui-chevron" width="4" height="7" viewBox="0 0 5 8" fill="none"><path d="M1 1.5L3.5 4L1 6.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Ultra-Compact 122px White Bottom 4-Key Quantity Selector -->
+              <div class="qty-drawer">
+                <div class="qty-drawer-head">
+                  <span class="qty-hint">选择拆包数量 · 选后滑开上方卡包</span>
+                  <span class="qty-balance">余额 <strong id="detailCoinVal">2,480</strong></span>
+                </div>
+                <div class="qty-grid" id="qtyGrid">
+                  <button class="qty-key" data-qty="1">
+                    <span class="qty-name">拆 1 包</span>
+                    <span class="qty-price" data-price-key="1">¥198</span>
+                    <span class="qty-note">单包尝鲜</span>
+                  </button>
+                  <button class="qty-key active" data-qty="3">
+                    <span class="qty-top-badge badge-hot">HOT</span>
+                    <span class="qty-name">拆 3 包</span>
+                    <span class="qty-price" data-price-key="3">¥580</span>
+                    <span class="qty-note">省 ¥14</span>
+                  </button>
+                  <button class="qty-key" data-qty="5">
+                    <span class="qty-name">拆 5 包</span>
+                    <span class="qty-price" data-price-key="5">¥950</span>
+                    <span class="qty-note">省 ¥40</span>
+                  </button>
+                  <button class="qty-key key-box" data-qty="10">
+                    <span class="qty-top-badge badge-box">必出签字</span>
+                    <span class="qty-name">端盒 10 包</span>
+                    <span class="qty-price" data-price-key="10">¥1,890</span>
+                    <span class="qty-note">折 ¥189/包</span>
+                  </button>
+                </div>
+                <div class="home-indicator"></div>
+              </div>
+            </section>
+
+            <!-- ================= OVERLAY: UNBOXING REVEAL ================= -->
+            <div class="overlay reveal-overlay" id="revealOverlay" hidden>
+              <div class="reveal-flash" id="revealFlash"></div>
+              <canvas class="fx-canvas" id="fxCanvas" width="375" height="814"></canvas>
+
+              <div class="reveal-stage" id="revealStage">
+                <div class="reveal-top-bar">
+                  <span class="reveal-counter" id="revealCounter">第 1 / 3 张</span>
+                  <button class="reveal-skip-btn" id="revealSkipBtn">一键全开</button>
+                </div>
+
+                <!-- Single Card Flip Stage -->
+                <div class="reveal-card-arena" id="revealCardArena">
+                  <div class="reveal-rays" id="revealRays"></div>
+                  <div class="reveal-card-3d" id="revealCard3d">
+                    <div class="reveal-card-face reveal-card-back">
+                      <div class="card-back-emblem">
+                        <span class="back-slashes">///</span>
+                        <span class="back-title">THE CHOSEN ONE</span>
+                        <span class="back-sub">点击翻开球星卡</span>
+                      </div>
+                    </div>
+                    <div class="reveal-card-face reveal-card-front" id="revealCardFront">
+                      <img src="" alt="" id="revealCardImg" />
+                      <div class="holo-sheen" id="revealHoloSheen"></div>
+                      <span class="reveal-rarity-tag" id="revealRarityTag"></span>
+                      <div class="reveal-card-caption">
+                        <div class="reveal-card-name" id="revealCardName"></div>
+                        <div class="reveal-card-val" id="revealCardVal"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="reveal-action-hint" id="revealHint">点击卡片翻牌 · 移动手指感受 3D 折射</div>
+              </div>
+
+              <!-- Multi-Card Summary View -->
+              <div class="reveal-summary" id="revealSummary" hidden>
+                <div class="summary-header">
+                  <span class="summary-eyebrow">UNBOXING COMPLETE</span>
+                  <h3 class="summary-title" id="summaryTitle">拆包战果 · 共 3 张球星卡</h3>
+                  <div class="summary-total">预估总估值 <strong id="summaryValue">¥0</strong></div>
+                </div>
+                <div class="summary-grid" id="summaryGrid"></div>
+                <div class="summary-actions">
+                  <button class="btn-secondary-dark" id="summarySaveBtn">收入我的卡册</button>
+                  <button class="btn-primary-orange" id="summaryAgainBtn">继续再撕一包</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- ================= OVERLAY: 3D CARD INSPECTOR ================= -->
+            <div class="overlay modal-overlay" id="cardInspectOverlay" hidden>
+              <div class="inspect-wrap">
+                <div class="inspect-card-3d" id="inspectCard3d">
+                  <img src="" alt="" id="inspectCardImg" />
+                  <div class="holo-sheen" id="inspectHoloSheen"></div>
+                  <span class="inspect-badge" id="inspectBadge"></span>
+                </div>
+                <div class="inspect-meta">
+                  <h3 id="inspectName">詹姆斯 · 金签</h3>
+                  <div class="inspect-meta-row">
+                    <span id="inspectSeries">24-25 帕尼尼国宝 · 限量 1/1</span>
+                    <strong id="inspectPrice">¥12,800</strong>
+                  </div>
+                  <p class="inspect-tip">在卡面上移动手指/光标，预览全息折射金属光效</p>
+                </div>
+                <button class="inspect-close-btn" id="closeInspectBtn">关闭预览</button>
+              </div>
+            </div>
+
+            <!-- ================= OVERLAY: BOTTOM SHEET (Dynamic Modals) ================= -->
+            <div class="overlay sheet-overlay" id="sheetOverlay" hidden>
+              <div class="sheet-panel" id="sheetPanel">
+                <div class="sheet-handle"></div>
+                <div class="sheet-header">
+                  <h3 class="sheet-title" id="sheetTitle">弹窗标题</h3>
+                  <button class="sheet-close" id="sheetCloseBtn" aria-label="关闭">✕</button>
+                </div>
+                <div class="sheet-body" id="sheetBody"></div>
+              </div>
+            </div>
+
+            <!-- Toast Notification -->
+            <div class="toast" id="toast" hidden></div>
+
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
